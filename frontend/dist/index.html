@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentHub - Multi-Agent Collaboration Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            background: {
+              DEFAULT: '#0a0a0f',
+              light: '#1a1a25',
+            },
+            foreground: {
+              DEFAULT: '#e8e8f0',
+              muted: '#a0a0b0',
+            },
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-foreground min-h-screen">
+  <div id="root" class="min-h-screen flex flex-col"></div>
+  <script type="module">
+    // 简化版的React应用，直接在HTML中实现
+    const root = document.getElementById('root');
+    
+    // 导航栏状态
+    let isMenuOpen = false;
+    
+    // 创建应用组件
+    function createApp() {
+      const appDiv = document.createElement('div');
+      appDiv.className = 'flex flex-col min-h-screen';
+      
+      // 创建导航栏
+      const navBar = document.createElement('nav');
+      navBar.className = 'fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-gray-800';
+      navBar.innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center h-16">
+            <div class="flex items-center space-x-8">
+              <div class="text-xl font-bold text-white">🤖 AgentHub</div>
+              <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">首页</a>
+                <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">智能体</a>
+                <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">工作流</a>
+                <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">市场</a>
+              </div>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-white focus:outline-none z-[60]">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path id="menu-icon-line1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16" />
+                <path id="menu-icon-line2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h16" />
+                <path id="menu-icon-line3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 18h16" />
+              </svg>
+            </button>
+          </div>
+          
+          <!-- 移动端菜单 -->
+          <div id="mobile-menu" class="md:hidden absolute top-16 left-0 right-0 bg-background/95 backdrop-blur-md border-t border-gray-800 transform transition-all duration-300 ease-in-out max-h-0 overflow-hidden opacity-0">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+              <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">首页</a>
+              <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">智能体</a>
+              <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">工作流</a>
+              <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">市场</a>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      appDiv.appendChild(navBar);
+      
+      // 添加主要内容区域
+      const mainContent = document.createElement('main');
+      mainContent.className = 'flex-grow pt-16';
+      mainContent.innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div class="text-center">
+            <h1 class="text-4xl font-bold text-white mb-4">欢迎使用 AgentHub</h1>
+            <p class="text-xl text-gray-300">多智能体协作平台</p>
+          </div>
+        </div>
+      `;
+      
+      appDiv.appendChild(mainContent);
+      
+      // 添加移动端菜单切换逻辑
+      const menuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      menuButton.addEventListener('click', () => {
+        isMenuOpen = !isMenuOpen;
+        
+        if (isMenuOpen) {
+          mobileMenu.style.maxHeight = '200px';
+          mobileMenu.style.opacity = '1';
+          // 修改菜单图标为关闭图标
+          document.getElementById('menu-icon-line1').setAttribute('d', 'M6 18L18 6M6 6l12 12');
+          document.getElementById('menu-icon-line2').style.opacity = '0';
+          document.getElementById('menu-icon-line3').setAttribute('d', 'M6 18L18 6M6 6l12 12');
+        } else {
+          mobileMenu.style.maxHeight = '0';
+          mobileMenu.style.opacity = '0';
+          // 恢复菜单图标为原始状态
+          document.getElementById('menu-icon-line1').setAttribute('d', 'M4 6h16');
+          document.getElementById('menu-icon-line2').style.opacity = '1';
+          document.getElementById('menu-icon-line3').setAttribute('d', 'M4 18h16');
+        }
+      });
+      
+      return appDiv;
+    }
+    
+    // 渲染应用
+    root.appendChild(createApp());
+  </script>
+</body>
+</html>

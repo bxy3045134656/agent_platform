@@ -1,0 +1,19 @@
+{
+  "name": "agent-platform",
+  "version": "1.0.0",
+  "description": "Agent Platform with frontend and backend",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && python -m uvicorn app.main:app --reload --port 8001",
+    "install": "cd frontend && npm install && cd ../backend && pip install -r requirements.txt",
+    "start": "npm run dev"
+  },
+  "keywords": ["agent", "platform", "ai"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
